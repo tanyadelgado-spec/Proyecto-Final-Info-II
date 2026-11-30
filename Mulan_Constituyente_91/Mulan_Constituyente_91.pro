@@ -12,6 +12,7 @@ INCLUDEPATH += Headers
 
 SOURCES += \
     agentemushu.cpp \
+    audio.cpp \
     entidades.cpp \
     fisica.cpp \
     main.cpp \
@@ -25,6 +26,7 @@ SOURCES += \
 
 HEADERS += \
     agentemushu.h \
+    audio.h \
     entidad.h \
     entidades.h \
     estadojuego.h \
