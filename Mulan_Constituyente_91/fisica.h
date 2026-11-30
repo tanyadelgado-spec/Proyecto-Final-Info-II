@@ -8,7 +8,7 @@
 class Fisica {
 public:
     virtual ~Fisica() = default;
-    virtual void actualizar(double dt) = 0;     // avanza la simulación dt segundos
+    virtual void actualizar(double dt) = 0;
     virtual void reiniciar() = 0;
     virtual QPointF posicion() const = 0;
     virtual QString nombre() const = 0;
@@ -41,7 +41,7 @@ private:
     QPointF m_pos, m_vel;
 };
 
-//Oscilacion angular de objetos colgantes
+//Oscilacion
 class Oscilacion : public Fisica {
 public:
     Oscilacion(double longitud = 170.0, double gravedad = 800.0, double amplitudAngular = 0.5, double fase = 0.0);

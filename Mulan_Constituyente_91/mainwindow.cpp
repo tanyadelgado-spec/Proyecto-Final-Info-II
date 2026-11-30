@@ -20,7 +20,7 @@ mainWindow::mainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::mainWi
     ui->setupUi(this);
     m_audio = new Audio(this);
 
-    // Vista del juego: sin barras, sin foco (el teclado lo recibe la ventana)
+    //Vista del juego
     ui->vistaJuego->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     ui->vistaJuego->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     ui->vistaJuego->setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
@@ -30,7 +30,7 @@ mainWindow::mainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::mainWi
     for (QAbstractButton *b : ui->paginaJuego->findChildren<QAbstractButton *>())
         b->setFocusPolicy(Qt::NoFocus);
 
-    // Texto de instrucciones
+    //Instrucciones
     ui->txtInstrucciones->setHtml(tr(
         "<h2>Instrucciones</h2>"
         "<p>Mulán debe lograr que la Asamblea Nacional Constituyente de 1991 apruebe las reformas de una nueva Constitución.</p>"
@@ -51,7 +51,7 @@ mainWindow::mainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::mainWi
         "<h3>Mushu</h3><p>Observa el juego, razona, te aconseja y aprende de qué consejos te sirven más para avanzar en el juego.</p>"
         ""));
 
-    // Conexiones de la interfaz (todos los botones tienen funcionalidad)
+    //Conexiones
     connect(ui->btnIniciar, &QPushButton::clicked, this, &mainWindow::iniciarJuego);
     connect(ui->btnInstrucciones, &QPushButton::clicked, this, &mainWindow::mostrarInstrucciones);
     connect(ui->btnConfiguracion, &QPushButton::clicked, this, &mainWindow::mostrarConfiguracion);
@@ -78,7 +78,7 @@ mainWindow::~mainWindow() {
     delete ui;
 }
 
-// ------------------------------------------------------------ ajustes
+//Ajustes
 void mainWindow::cargarAjustes() {
     QSettings s(ORG, APP);
     ui->sliderBalance->setValue(s.value("Balance", 50).toInt());
@@ -112,19 +112,19 @@ void mainWindow::cerrarConfiguracion() {
     volverAlMenu();
 }
 void mainWindow::reiniciarAprendizaje() {
-    AprendizajeMushu a;   // carga lo persistido
-    a.reiniciar();        // borra y guarda
+    AprendizajeMushu a;
+    a.reiniciar();
     QMessageBox::information(this, tr("Mushu"), tr("Mushu olvidó todo lo aprendido. ¡Empezará de cero!"));
 }
-//Poner duo allado de logo-----------
+
 void mainWindow::ponerLogo() {
-    const QPixmap p = cargarPixmap(QStringLiteral(":/UI/logo3.png"), 220, 120);   // sprite del menú (QImage -> QPixmap)
+    const QPixmap p = cargarPixmap(QStringLiteral(":/UI/logo3.png"), 220, 120);
     ui->lblLogo->setPixmap(p);
     setWindowIcon(QIcon(p));
 
 }
 
-// ------------------------------------------------------------ navegación
+//Navegación
 void mainWindow::mostrarInstrucciones() {
     ui->stackPaginas->setCurrentWidget(ui->paginaInstrucciones);
 }
@@ -144,7 +144,7 @@ void mainWindow::volverAlMenu() {
 void mainWindow::liberarNivel() {
     if (!m_nivel)
         return;
-    ui->vistaJuego->setScene(nullptr);   // la vista deja de usar la escena antes de destruirla
+    ui->vistaJuego->setScene(nullptr);
     delete m_nivel;
     m_nivel = nullptr;
 }
@@ -164,8 +164,8 @@ void mainWindow::abrirNivel(Nivel *n) {
     connect(n, &Nivel::mensaje, this, &mainWindow::alMensaje);
     connect(n, &Nivel::terminado, this, &mainWindow::alTerminarNivel);
     connect(n, &Nivel::saltoRealizado, m_audio, &Audio::reproducirSalto);
-    connect(n, &Nivel::finalizando, this, [this](bool) {                          // efecto de fin de nivel
-        m_audio->bajarMusica(true);                                               // la música baja para oír el efecto
+    connect(n, &Nivel::finalizando, this, [this](bool) {//Efecto de fin de nivel
+        m_audio->bajarMusica(true);//la música baja
         m_audio->reproducirFinNivel();
     });
 
@@ -179,8 +179,8 @@ void mainWindow::abrirNivel(Nivel *n) {
 
     ui->btnPausa->setText(tr("Pausa"));
     ui->stackPaginas->setCurrentWidget(ui->paginaJuego);
-    m_audio->bajarMusica(false);          // volumen normal
-    m_audio->iniciarMusica();             // la misma música en ambos niveles (no se reinicia si ya suena)
+    m_audio->bajarMusica(false);// volumen normal
+    m_audio->iniciarMusica();
     n->iniciar();
     n->ajustarVista(ui->vistaJuego);
     refrescarHud();
@@ -189,7 +189,6 @@ void mainWindow::abrirNivel(Nivel *n) {
     setFocus();
 }
 
-// ------------------------------------------------------------ bucle y HUD
 void mainWindow::tick() {
     const double dt = m_reloj.restart() / 1000.0;
     if (!m_nivel)
@@ -218,7 +217,6 @@ void mainWindow::alMensaje(const QString &origen, const QString &texto) {
 }
 
 void mainWindow::alTerminarNivel(bool victoria, const QString &resumenHtml) {
-    // Se invoca desde dentro de Nivel::actualizar: aquí NO se destruye el nivel.
     m_timer.stop();
     const int numero = m_nivel ? m_nivel->numero() : 1;
     if (numero == 1 && victoria && m_nivel)
@@ -243,7 +241,7 @@ void mainWindow::alternarPausa() {
     setFocus();
 }
 
-// ------------------------------------------------------------ teclado
+//Teclado
 void mainWindow::keyPressEvent(QKeyEvent *e) {
     if (e->isAutoRepeat())
         return;
@@ -261,6 +259,6 @@ void mainWindow::keyReleaseEvent(QKeyEvent *e) {
     if (e->isAutoRepeat())
         return;
     if (m_nivel && ui->stackPaginas->currentWidget() == ui->paginaJuego)
-        m_nivel->teclaSoltada(e);   // evita teclas "pegadas"
+        m_nivel->teclaSoltada(e);
     QMainWindow::keyReleaseEvent(e);
 }

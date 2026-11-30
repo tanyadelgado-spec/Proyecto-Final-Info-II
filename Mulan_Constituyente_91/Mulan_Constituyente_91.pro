@@ -19,7 +19,6 @@ SOURCES += \
     mainwindow.cpp \
     manejocolision.cpp \
     mulan.cpp \
-    mushu.cpp \
     nivel.cpp \
     nivel1plataformas.cpp \
     nivel2asamblea.cpp
@@ -35,7 +34,6 @@ HEADERS += \
     mainwindow.h \
     manejocolision.h \
     mulan.h \
-    mushu.h \
     nivel.h \
     nivel1plataformas.h \
     nivel2asamblea.h

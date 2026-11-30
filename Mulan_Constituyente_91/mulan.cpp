@@ -4,17 +4,17 @@
 
 Mulan::Mulan(const AtributosMulan &at, int ancho, int alto)
     : m_at(at), m_fisica(std::make_unique<SaltoParabolico>(1500.0, 0.00022)) {
-    // Sprites por acción (reemplazables cambiando el PNG con el mismo nombre en Resources/)
+
     static const char *const SPRITES[6] = {
-                                            ":/Characters/mulan_reposo.png",       // reposo
-                                            ":/Animations/mulan_caminar_1.png",    // caminar (cuadro 1)
-                                            ":/Animations/mulan_caminar_2.png",    // caminar (cuadro 2)
-                                            ":/Characters/mulan_salto.png",        // salto
-                                            ":/Characters/mulan_victoria.png",     // victoria
-                                            ":/Characters/mulan_derrota.png"};     // derrota
+                                            ":/Characters/mulan_reposo.png",
+                                            ":/Animations/mulan_caminar_1.png",
+                                            ":/Animations/mulan_caminar_2.png",
+                                            ":/Characters/mulan_salto.png",
+                                            ":/Characters/mulan_victoria.png",
+                                            ":/Characters/mulan_derrota.png"};
     for (int i = 0; i < 6; ++i) {
         m_px[i][0] = cargarPixmap(QString::fromLatin1(SPRITES[i]), ancho, alto, false);
-        m_px[i][1] = cargarPixmap(QString::fromLatin1(SPRITES[i]), ancho, alto, true);   // mirando a la izquierda
+        m_px[i][1] = cargarPixmap(QString::fromLatin1(SPRITES[i]), ancho, alto, true);   //mirando a la izquierda
     }
     setZValue(10);
     mostrarPose(Pose::Reposo);
@@ -61,21 +61,21 @@ void Mulan::actualizar(double dt) {
 
     m_fisica->setPosicion(pos());
     QPointF v = m_fisica->velocidad();
-    v.setX(m_dir * velocidadHorizontal() + m_empuje);   // la agilidad modifica la velocidad
+    v.setX(m_dir * velocidadHorizontal() + m_empuje);
     m_empuje *= std::exp(-5.0 * dt);
 
     if (m_saltoPedido && m_enSuelo && m_energia > 2.0) {
-        v.setY(-velocidadSalto());                      // la agilidad modifica la altura del salto
+        v.setY(-velocidadSalto());
         m_enSuelo = false;
         m_saltoEjecutado = true;
         consumir(3.0);
     }
     m_saltoPedido = false;
     m_fisica->setVelocidad(v);
-    m_fisica->actualizar(dt);                           // integración parabólica con arrastre
+    m_fisica->actualizar(dt);
     setPos(m_fisica->posicion());
 
-    if (m_enSuelo) {                                    // sistema de energía
+    if (m_enSuelo) {
         if (m_dir != 0)
             consumir(2.0 * dt);
         else
@@ -84,7 +84,6 @@ void Mulan::actualizar(double dt) {
     if (m_dir != 0)
         m_mirada = m_dir;
 
-    // Selección del sprite según la acción
     Pose p;
     if (!m_enSuelo) {
         p = Pose::Salto;
