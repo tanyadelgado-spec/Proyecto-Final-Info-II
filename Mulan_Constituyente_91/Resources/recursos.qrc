@@ -1,0 +1,36 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Backgrounds/fondo_nivel1.png</file>
+        <file>Backgrounds/fondo_nivel2.png</file>
+        <file>Characters/mulan_reposo.png</file>
+        <file>Animations/mulan_caminar_1.png</file>
+        <file>Animations/mulan_caminar_2.png</file>
+        <file>Characters/mulan_salto.png</file>
+        <file>Characters/mulan_victoria.png</file>
+        <file>Characters/mulan_derrota.png</file>
+        <file>Characters/mushu.png</file>
+        <file>Characters/rep_1.png</file>
+        <file>Characters/rep_2.png</file>
+        <file>Characters/rep_3.png</file>
+        <file>Characters/rep_4.png</file>
+        <file>Characters/rep_5.png</file>
+        <file>Characters/rep_6.png</file>
+        <file>Objects/doc_1.png</file>
+        <file>Objects/doc_2.png</file>
+        <file>Objects/doc_3.png</file>
+        <file>Objects/doc_4.png</file>
+        <file>Objects/doc_5.png</file>
+        <file>Objects/suelo.png</file>
+        <file>Objects/plataforma.png</file>
+        <file>Objects/plataforma_movil.png</file>
+        <file>Objects/obstaculo.png</file>
+        <file>Effects/efecto_recoger.png</file>
+        <file>Effects/efecto_apoyo.png</file>
+        <file>UI/logo.png</file>
+        <file>UI/estilo.qss</file>
+        <file>Audio/fin_nivel.wav</file>
+        <file>Audio/musica_fondo.wav</file>
+        <file>Audio/salto.wav</file>
+        <file>UI/logo3.png</file>
+    </qresource>
+</RCC>

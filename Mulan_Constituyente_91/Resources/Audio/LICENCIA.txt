@@ -1,0 +1,5 @@
+Los tres archivos de esta carpeta (musica_fondo.wav, salto.wav, fin_nivel.wav) fueron sintetizados
+por programa con Resources/generar_audio.py (ondas senoidales). Son obra original de este proyecto,
+no contienen muestras ni melodías de terceros y se dedican al dominio público (CC0 1.0).
+Pueden reemplazarse por otros WAV PCM de 16 bits con el mismo nombre; si usa audio de terceros,
+verifique que su licencia lo permita (por ejemplo CC0 o dominio público).
