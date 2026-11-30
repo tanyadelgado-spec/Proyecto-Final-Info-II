@@ -19,7 +19,8 @@ SOURCES += \
     manejocolision.cpp \
     mulan.cpp \
     mushu.cpp \
-    nivel.cpp
+    nivel.cpp \
+    nivel1plataformas.cpp
 
 HEADERS += \
     agentemushu.h \
@@ -32,7 +33,8 @@ HEADERS += \
     manejocolision.h \
     mulan.h \
     mushu.h \
-    nivel.h
+    nivel.h \
+    nivel1plataformas.h
 
 FORMS += \
     mainwindow.ui
