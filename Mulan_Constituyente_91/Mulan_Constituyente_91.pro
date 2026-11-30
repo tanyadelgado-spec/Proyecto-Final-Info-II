@@ -11,18 +11,25 @@ INCLUDEPATH += Headers
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    agentemushu.cpp \
     entidades.cpp \
     fisica.cpp \
     main.cpp \
     mainwindow.cpp \
+    manejocolision.cpp \
+    mulan.cpp \
     mushu.cpp
 
 HEADERS += \
+    agentemushu.h \
     entidad.h \
     entidades.h \
+    estadojuego.h \
     fisica.h \
     imagen.h \
     mainwindow.h \
+    manejocolision.h \
+    mulan.h \
     mushu.h
 
 FORMS += \
