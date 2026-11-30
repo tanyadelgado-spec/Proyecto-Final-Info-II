@@ -20,7 +20,8 @@ SOURCES += \
     mulan.cpp \
     mushu.cpp \
     nivel.cpp \
-    nivel1plataformas.cpp
+    nivel1plataformas.cpp \
+    nivel2asamblea.cpp
 
 HEADERS += \
     agentemushu.h \
@@ -34,7 +35,8 @@ HEADERS += \
     mulan.h \
     mushu.h \
     nivel.h \
-    nivel1plataformas.h
+    nivel1plataformas.h \
+    nivel2asamblea.h
 
 FORMS += \
     mainwindow.ui
